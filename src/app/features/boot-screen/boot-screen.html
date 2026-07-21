@@ -1,0 +1,54 @@
+<main class="bios-screen" aria-live="polite">
+  <section class="bios-frame" aria-label="Persistent World power-on self-test">
+    <header class="bios-header">
+      <div>
+        <strong>Persistent World Firmware {{ report().firmwareVersion }}</strong>
+        <div>Copyright (C) 2026 Persistent World Project</div>
+      </div>
+      <div class="bios-seal" aria-label="Axiom compliant system">
+        <span>AXIOM</span>
+        <strong>VERIFIED</strong>
+        <small>WORLD SYSTEM</small>
+      </div>
+    </header>
+
+    <div class="bios-system-id">
+      <div>WORLD ID&nbsp;&nbsp;&nbsp;&nbsp;: {{ report().worldId }}</div>
+      <div>LOGICAL TICK: {{ report().currentTick }}</div>
+      <div>RULE VERSION: {{ report().ruleVersion }}</div>
+    </div>
+
+    <div class="bios-post-list">
+      @for (line of postLines(); track line.label; let index = $index) {
+        @if (index < visibleCount()) {
+          <div class="bios-post-line" [class.is-error]="line.state === 'error'" [class.is-warning]="line.state === 'warning'">
+            <span>{{ line.label }}</span>
+            <span class="bios-dots" aria-hidden="true"></span>
+            <strong>{{ line.value }}</strong>
+          </div>
+        }
+      }
+      @if (visibleCount() < postLines().length) {
+        <div class="bios-cursor-line">Detecting world subsystems<span class="block-cursor" aria-hidden="true"></span></div>
+      }
+    </div>
+
+    @if (ready()) {
+      <section class="bios-result" [class.failed]="failed()">
+        @if (failed()) {
+          <strong>WORLD BOOT FAILURE</strong>
+          <span>Integrity status: {{ report().integrity }}</span>
+          <span>Observer access has been suspended.</span>
+        } @else {
+          <strong>WORLD INTEGRITY: {{ report().integrity }}</strong>
+          <span>Press ENTER to enter observer mode</span>
+        }
+      </section>
+    }
+
+    <footer class="bios-footer">
+      <span>ESC: Skip POST</span>
+      <span>{{ report().worldId }}-{{ report().branchId }}-T{{ report().currentTick }}</span>
+    </footer>
+  </section>
+</main>

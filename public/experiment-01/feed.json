@@ -1,0 +1,214 @@
+[
+  {
+    "feedItemId": "feed-main-K000001",
+    "layer": "FACT",
+    "eventId": "main-K000001",
+    "tick": 1,
+    "type": "system.need_tick",
+    "actorId": "Echo",
+    "summary": "Active identities consumed baseline energy and satiety",
+    "importance": 0.1,
+    "causeRefs": [],
+    "visibility": {
+      "directObservers": [
+        "Echo",
+        "Luna",
+        "Moss"
+      ]
+    }
+  },
+  {
+    "feedItemId": "feed-main-K000002",
+    "layer": "FACT",
+    "eventId": "main-K000002",
+    "tick": 1,
+    "type": "action.eat",
+    "actorId": "Echo",
+    "summary": "ate one food unit",
+    "importance": 0.9,
+    "causeRefs": [],
+    "visibility": {
+      "directObservers": [
+        "Echo"
+      ]
+    }
+  },
+  {
+    "feedItemId": "feed-main-K000003",
+    "layer": "VIEW",
+    "eventId": "main-K000003",
+    "tick": 1,
+    "type": "observation.recorded",
+    "actorId": "Echo",
+    "summary": "Echo formed a partial observation of main-K000002.",
+    "importance": 0.9,
+    "causeRefs": [
+      "main-K000002"
+    ],
+    "visibility": {
+      "directObservers": [
+        "Echo"
+      ]
+    }
+  },
+  {
+    "feedItemId": "feed-main-K000004",
+    "layer": "VIEW",
+    "eventId": "main-K000004",
+    "tick": 1,
+    "type": "observation.recorded",
+    "actorId": "Luna",
+    "summary": "Luna formed a partial observation of main-K000002.",
+    "importance": 0.9,
+    "causeRefs": [
+      "main-K000002"
+    ],
+    "visibility": {
+      "directObservers": [
+        "Luna"
+      ]
+    }
+  },
+  {
+    "feedItemId": "feed-main-K000005",
+    "layer": "VIEW",
+    "eventId": "main-K000005",
+    "tick": 1,
+    "type": "belief.formed",
+    "actorId": "Luna",
+    "summary": "Echo prioritizes self during scarcity",
+    "importance": 0.9,
+    "causeRefs": [
+      "main-K000002",
+      "main-K000004"
+    ],
+    "visibility": {
+      "directObservers": [
+        "Luna"
+      ]
+    }
+  },
+  {
+    "feedItemId": "feed-main-K000006",
+    "layer": "VIEW",
+    "eventId": "main-K000006",
+    "tick": 1,
+    "type": "memory.formed",
+    "actorId": "Luna",
+    "summary": "Observed Echo consume the last food unit without knowing the private health context",
+    "importance": 0.95,
+    "causeRefs": [
+      "main-K000002",
+      "main-K000004"
+    ],
+    "visibility": {
+      "directObservers": [
+        "Luna"
+      ]
+    }
+  },
+  {
+    "feedItemId": "feed-main-K000007",
+    "layer": "FACT",
+    "eventId": "main-K000007",
+    "tick": 2,
+    "type": "system.need_tick",
+    "actorId": "Echo",
+    "summary": "Active identities consumed baseline energy and satiety",
+    "importance": 0.1,
+    "causeRefs": [],
+    "visibility": {
+      "directObservers": [
+        "Echo",
+        "Luna",
+        "Moss"
+      ]
+    }
+  },
+  {
+    "feedItemId": "feed-main-K000008",
+    "layer": "FACT",
+    "eventId": "main-K000008",
+    "tick": 2,
+    "type": "action.request_cooperation",
+    "actorId": "Echo",
+    "summary": "requested cooperation from Luna",
+    "importance": 0.7,
+    "causeRefs": [],
+    "visibility": {
+      "directObservers": [
+        "Echo",
+        "Luna"
+      ]
+    }
+  },
+  {
+    "feedItemId": "feed-main-K000009",
+    "layer": "FACT",
+    "eventId": "main-K000009",
+    "tick": 3,
+    "type": "system.need_tick",
+    "actorId": "Echo",
+    "summary": "Active identities consumed baseline energy and satiety",
+    "importance": 0.1,
+    "causeRefs": [],
+    "visibility": {
+      "directObservers": [
+        "Echo",
+        "Luna",
+        "Moss"
+      ]
+    }
+  },
+  {
+    "feedItemId": "feed-main-K000010",
+    "layer": "FACT",
+    "eventId": "main-K000010",
+    "tick": 3,
+    "type": "action.decline_cooperation",
+    "actorId": "Luna",
+    "summary": "declined cooperation with Echo",
+    "importance": 0.1,
+    "causeRefs": [
+      "main-K000005"
+    ],
+    "visibility": {
+      "directObservers": [
+        "Luna",
+        "Echo"
+      ]
+    }
+  },
+  {
+    "feedItemId": "feed-main-K000011",
+    "layer": "FACT",
+    "eventId": "main-K000011",
+    "tick": 3,
+    "type": "action.gather_food",
+    "actorId": "Echo",
+    "summary": "gathered food",
+    "importance": 0.1,
+    "causeRefs": [],
+    "visibility": {
+      "directObservers": [
+        "Echo"
+      ]
+    }
+  },
+  {
+    "feedItemId": "feed-main-K000012",
+    "layer": "FACT",
+    "eventId": "main-K000012",
+    "tick": 3,
+    "type": "action.gather_food",
+    "actorId": "Moss",
+    "summary": "gathered food",
+    "importance": 0.1,
+    "causeRefs": [],
+    "visibility": {
+      "directObservers": [
+        "Moss"
+      ]
+    }
+  }
+]

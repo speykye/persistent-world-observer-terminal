@@ -1,0 +1,34 @@
+name: E1 usability feedback
+description: Report where the terminal helped or blocked understanding.
+title: "usability: "
+labels: [usability]
+body:
+  - type: dropdown
+    id: task
+    attributes:
+      label: Task attempted
+      options:
+        - Understand the world brief
+        - Find the significant event
+        - Inspect an entity
+        - Compare Luna and Echo
+        - Distinguish FACT from VIEW
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: What was confusing or unexpectedly clear?
+    validations:
+      required: true
+  - type: textarea
+    id: commands
+    attributes:
+      label: Commands used
+      description: Do not include private information.
+  - type: textarea
+    id: interpretation
+    attributes:
+      label: Your understanding of the event
+      description: What do you think happened, and what did each entity know?

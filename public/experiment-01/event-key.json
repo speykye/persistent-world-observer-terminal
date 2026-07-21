@@ -1,0 +1,432 @@
+{
+  "layer": "FACT",
+  "event": {
+    "eventId": "main-K000002",
+    "worldId": "PW-EXPERIMENT-01",
+    "branchId": "main",
+    "tick": 1,
+    "type": "action.eat",
+    "ruleVersion": "rules-0.5-exp01",
+    "causeRefs": [],
+    "commandRef": "exp01-t1-echo-eat",
+    "planRef": "plan-main-1",
+    "participants": [
+      "Echo"
+    ],
+    "preconditions": {
+      "snapshotTick": 0,
+      "requestedResources": [
+        [
+          "Food",
+          1
+        ]
+      ]
+    },
+    "outcome": "ate one food unit",
+    "effects": [
+      {
+        "path": "resources.Food",
+        "op": "add",
+        "value": -1
+      },
+      {
+        "path": "actors.Echo.satiety",
+        "op": "add",
+        "value": 18
+      }
+    ],
+    "visibility": {
+      "directObservers": [
+        "Echo"
+      ]
+    },
+    "randomEvidence": null,
+    "importance": 0.9,
+    "metadata": {
+      "source": "experiment-rule",
+      "planHash": "245102c0911fad10536f539bfdeddf033a6264238c28a65ac55914c5e9aaf046",
+      "actionType": "eat",
+      "targetRefs": [],
+      "location": "storage",
+      "decisionEvidence": {}
+    }
+  },
+  "summary": "ate one food unit",
+  "perspectives": {
+    "Echo": {
+      "observations": [
+        {
+          "observationId": "obs-main-K000002-Echo",
+          "eventId": "main-K000002",
+          "observerId": "Echo",
+          "branchId": "main",
+          "tick": 1,
+          "perceivedFacts": {
+            "actorId": "Echo",
+            "actionType": "eat",
+            "resourceId": "Food",
+            "amount": 1,
+            "resourceWasLastUnit": true,
+            "location": "storage",
+            "ownHealth": 18,
+            "ownSatiety": 7,
+            "reason": "survival_need"
+          },
+          "missingFacts": [
+            "actors.Luna.satiety"
+          ],
+          "visibilityBasis": {
+            "mode": "self_action",
+            "location": "storage"
+          }
+        }
+      ],
+      "beliefs": []
+    },
+    "Luna": {
+      "observations": [
+        {
+          "observationId": "obs-main-K000002-Luna",
+          "eventId": "main-K000002",
+          "observerId": "Luna",
+          "branchId": "main",
+          "tick": 1,
+          "perceivedFacts": {
+            "actorId": "Echo",
+            "actionType": "eat",
+            "resourceId": "Food",
+            "amount": 1,
+            "resourceWasLastUnit": true,
+            "location": "storage"
+          },
+          "missingFacts": [
+            "actors.Echo.health",
+            "actors.Echo.satiety",
+            "actors.Echo.privateGoal"
+          ],
+          "visibilityBasis": {
+            "mode": "same_location",
+            "location": "storage"
+          }
+        }
+      ],
+      "beliefs": [
+        {
+          "beliefId": "belief-main-K000002-Luna",
+          "ownerId": "Luna",
+          "branchId": "main",
+          "formedTick": 1,
+          "proposition": "Echo prioritizes self during scarcity",
+          "confidence": 0.72,
+          "sourceObservationIds": [
+            "obs-main-K000002-Luna"
+          ],
+          "targetId": "Echo",
+          "dimension": "trust",
+          "valence": -0.75,
+          "status": "active"
+        }
+      ]
+    }
+  },
+  "aftermath": [
+    {
+      "eventId": "main-K000003",
+      "worldId": "PW-EXPERIMENT-01",
+      "branchId": "main",
+      "tick": 1,
+      "type": "observation.recorded",
+      "ruleVersion": "rules-0.5-exp01",
+      "causeRefs": [
+        "main-K000002"
+      ],
+      "commandRef": null,
+      "planRef": null,
+      "participants": [
+        "Echo"
+      ],
+      "preconditions": {},
+      "outcome": "Echo recorded a partial observation",
+      "effects": [
+        {
+          "path": "observations.Echo",
+          "op": "append",
+          "value": {
+            "observationId": "obs-main-K000002-Echo",
+            "eventId": "main-K000002",
+            "observerId": "Echo",
+            "branchId": "main",
+            "tick": 1,
+            "perceivedFacts": {
+              "actorId": "Echo",
+              "actionType": "eat",
+              "resourceId": "Food",
+              "amount": 1,
+              "resourceWasLastUnit": true,
+              "location": "storage",
+              "ownHealth": 18,
+              "ownSatiety": 7,
+              "reason": "survival_need"
+            },
+            "missingFacts": [
+              "actors.Luna.satiety"
+            ],
+            "visibilityBasis": {
+              "mode": "self_action",
+              "location": "storage"
+            }
+          }
+        }
+      ],
+      "visibility": {
+        "directObservers": [
+          "Echo"
+        ]
+      },
+      "randomEvidence": null,
+      "importance": 0.9,
+      "metadata": {
+        "observerId": "Echo",
+        "sourceEventId": "main-K000002",
+        "observationId": "obs-main-K000002-Echo"
+      },
+      "causalDepth": 1
+    },
+    {
+      "eventId": "main-K000004",
+      "worldId": "PW-EXPERIMENT-01",
+      "branchId": "main",
+      "tick": 1,
+      "type": "observation.recorded",
+      "ruleVersion": "rules-0.5-exp01",
+      "causeRefs": [
+        "main-K000002"
+      ],
+      "commandRef": null,
+      "planRef": null,
+      "participants": [
+        "Luna"
+      ],
+      "preconditions": {},
+      "outcome": "Luna recorded a partial observation",
+      "effects": [
+        {
+          "path": "observations.Luna",
+          "op": "append",
+          "value": {
+            "observationId": "obs-main-K000002-Luna",
+            "eventId": "main-K000002",
+            "observerId": "Luna",
+            "branchId": "main",
+            "tick": 1,
+            "perceivedFacts": {
+              "actorId": "Echo",
+              "actionType": "eat",
+              "resourceId": "Food",
+              "amount": 1,
+              "resourceWasLastUnit": true,
+              "location": "storage"
+            },
+            "missingFacts": [
+              "actors.Echo.health",
+              "actors.Echo.satiety",
+              "actors.Echo.privateGoal"
+            ],
+            "visibilityBasis": {
+              "mode": "same_location",
+              "location": "storage"
+            }
+          }
+        }
+      ],
+      "visibility": {
+        "directObservers": [
+          "Luna"
+        ]
+      },
+      "randomEvidence": null,
+      "importance": 0.9,
+      "metadata": {
+        "observerId": "Luna",
+        "sourceEventId": "main-K000002",
+        "observationId": "obs-main-K000002-Luna"
+      },
+      "causalDepth": 1
+    },
+    {
+      "eventId": "main-K000005",
+      "worldId": "PW-EXPERIMENT-01",
+      "branchId": "main",
+      "tick": 1,
+      "type": "belief.formed",
+      "ruleVersion": "rules-0.5-exp01",
+      "causeRefs": [
+        "main-K000002",
+        "main-K000004"
+      ],
+      "commandRef": null,
+      "planRef": null,
+      "participants": [
+        "Luna"
+      ],
+      "preconditions": {},
+      "outcome": "Luna formed a belief from partial evidence",
+      "effects": [
+        {
+          "path": "beliefs.Luna",
+          "op": "append",
+          "value": {
+            "beliefId": "belief-main-K000002-Luna",
+            "ownerId": "Luna",
+            "branchId": "main",
+            "formedTick": 1,
+            "proposition": "Echo prioritizes self during scarcity",
+            "confidence": 0.72,
+            "sourceObservationIds": [
+              "obs-main-K000002-Luna"
+            ],
+            "targetId": "Echo",
+            "dimension": "trust",
+            "valence": -0.75,
+            "status": "active"
+          }
+        },
+        {
+          "path": "relations.Luna.Echo.trust",
+          "op": "add",
+          "value": -25
+        }
+      ],
+      "visibility": {
+        "directObservers": [
+          "Luna"
+        ]
+      },
+      "randomEvidence": null,
+      "importance": 0.9,
+      "metadata": {
+        "observerId": "Luna",
+        "sourceEventId": "main-K000002",
+        "beliefId": "belief-main-K000002-Luna",
+        "proposition": "Echo prioritizes self during scarcity",
+        "confidence": 0.72
+      },
+      "causalDepth": 1
+    },
+    {
+      "eventId": "main-K000006",
+      "worldId": "PW-EXPERIMENT-01",
+      "branchId": "main",
+      "tick": 1,
+      "type": "memory.formed",
+      "ruleVersion": "rules-0.5-exp01",
+      "causeRefs": [
+        "main-K000002",
+        "main-K000004"
+      ],
+      "commandRef": null,
+      "planRef": null,
+      "participants": [
+        "Luna"
+      ],
+      "preconditions": {},
+      "outcome": "Luna retained a memory of the event",
+      "effects": [
+        {
+          "path": "memories.Luna",
+          "op": "append",
+          "value": {
+            "memoryId": "memory-main-K000002-Luna",
+            "ownerId": "Luna",
+            "branchId": "main",
+            "formedTick": 1,
+            "sourceEventIds": [
+              "main-K000002"
+            ],
+            "sourceObservationIds": [
+              "obs-main-K000002-Luna"
+            ],
+            "beliefId": "belief-main-K000002-Luna",
+            "summary": "Observed Echo consume the last food unit without knowing the private health context",
+            "importance": 0.95,
+            "active": true
+          }
+        }
+      ],
+      "visibility": {
+        "directObservers": [
+          "Luna"
+        ]
+      },
+      "randomEvidence": null,
+      "importance": 0.95,
+      "metadata": {
+        "observerId": "Luna",
+        "sourceEventId": "main-K000002",
+        "memoryId": "memory-main-K000002-Luna",
+        "summary": "Observed Echo consume the last food unit without knowing the private health context"
+      },
+      "causalDepth": 1
+    },
+    {
+      "eventId": "main-K000010",
+      "worldId": "PW-EXPERIMENT-01",
+      "branchId": "main",
+      "tick": 3,
+      "type": "action.decline_cooperation",
+      "ruleVersion": "rules-0.5-exp01",
+      "causeRefs": [
+        "main-K000005"
+      ],
+      "commandRef": "cmd-main-3-Luna",
+      "planRef": "plan-main-3",
+      "participants": [
+        "Luna",
+        "Echo"
+      ],
+      "preconditions": {
+        "snapshotTick": 2,
+        "requestedResources": []
+      },
+      "outcome": "declined cooperation with Echo",
+      "effects": [
+        {
+          "path": "opportunities.coop-echo-luna-001.status",
+          "op": "set",
+          "value": "declined"
+        },
+        {
+          "path": "actors.Luna.mood",
+          "op": "add",
+          "value": -1
+        }
+      ],
+      "visibility": {
+        "directObservers": [
+          "Luna",
+          "Echo"
+        ]
+      },
+      "randomEvidence": null,
+      "importance": 0.1,
+      "metadata": {
+        "source": "rule",
+        "planHash": "1f5028dc2c8a41b1a73021eff8ba4ca3396aa6fe5f2b9c22440b1d7bb52d82bd",
+        "actionType": "decline_cooperation",
+        "targetRefs": [
+          "coop-echo-luna-001"
+        ],
+        "location": "storage",
+        "decisionEvidence": {
+          "cooperationScore": 35.0,
+          "minimumScore": 55.0,
+          "trust": -15,
+          "beliefRefs": [
+            "belief-main-K000002-Luna"
+          ]
+        }
+      },
+      "causalDepth": 2
+    }
+  ]
+}

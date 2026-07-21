@@ -1,0 +1,175 @@
+{
+  "eventId": "main-K000002",
+  "fact": {
+    "eventId": "main-K000002",
+    "worldId": "PW-EXPERIMENT-01",
+    "branchId": "main",
+    "tick": 1,
+    "type": "action.eat",
+    "ruleVersion": "rules-0.5-exp01",
+    "causeRefs": [],
+    "commandRef": "exp01-t1-echo-eat",
+    "planRef": "plan-main-1",
+    "participants": [
+      "Echo"
+    ],
+    "preconditions": {
+      "snapshotTick": 0,
+      "requestedResources": [
+        [
+          "Food",
+          1
+        ]
+      ]
+    },
+    "outcome": "ate one food unit",
+    "effects": [
+      {
+        "path": "resources.Food",
+        "op": "add",
+        "value": -1
+      },
+      {
+        "path": "actors.Echo.satiety",
+        "op": "add",
+        "value": 18
+      }
+    ],
+    "visibility": {
+      "directObservers": [
+        "Echo"
+      ]
+    },
+    "randomEvidence": null,
+    "importance": 0.9,
+    "metadata": {
+      "source": "experiment-rule",
+      "planHash": "245102c0911fad10536f539bfdeddf033a6264238c28a65ac55914c5e9aaf046",
+      "actionType": "eat",
+      "targetRefs": [],
+      "location": "storage",
+      "decisionEvidence": {}
+    }
+  },
+  "left": {
+    "actorId": "Luna",
+    "observations": [
+      {
+        "observationId": "obs-main-K000002-Luna",
+        "eventId": "main-K000002",
+        "observerId": "Luna",
+        "branchId": "main",
+        "tick": 1,
+        "perceivedFacts": {
+          "actorId": "Echo",
+          "actionType": "eat",
+          "resourceId": "Food",
+          "amount": 1,
+          "resourceWasLastUnit": true,
+          "location": "storage"
+        },
+        "missingFacts": [
+          "actors.Echo.health",
+          "actors.Echo.satiety",
+          "actors.Echo.privateGoal"
+        ],
+        "visibilityBasis": {
+          "mode": "same_location",
+          "location": "storage"
+        }
+      }
+    ],
+    "beliefs": [
+      {
+        "beliefId": "belief-main-K000002-Luna",
+        "ownerId": "Luna",
+        "branchId": "main",
+        "formedTick": 1,
+        "proposition": "Echo prioritizes self during scarcity",
+        "confidence": 0.72,
+        "sourceObservationIds": [
+          "obs-main-K000002-Luna"
+        ],
+        "targetId": "Echo",
+        "dimension": "trust",
+        "valence": -0.75,
+        "status": "active"
+      }
+    ],
+    "observedFacts": [
+      {
+        "actorId": "Echo",
+        "actionType": "eat",
+        "resourceId": "Food",
+        "amount": 1,
+        "resourceWasLastUnit": true,
+        "location": "storage"
+      }
+    ],
+    "missingFacts": [
+      "actors.Echo.health",
+      "actors.Echo.privateGoal",
+      "actors.Echo.satiety"
+    ]
+  },
+  "right": {
+    "actorId": "Echo",
+    "observations": [
+      {
+        "observationId": "obs-main-K000002-Echo",
+        "eventId": "main-K000002",
+        "observerId": "Echo",
+        "branchId": "main",
+        "tick": 1,
+        "perceivedFacts": {
+          "actorId": "Echo",
+          "actionType": "eat",
+          "resourceId": "Food",
+          "amount": 1,
+          "resourceWasLastUnit": true,
+          "location": "storage",
+          "ownHealth": 18,
+          "ownSatiety": 7,
+          "reason": "survival_need"
+        },
+        "missingFacts": [
+          "actors.Luna.satiety"
+        ],
+        "visibilityBasis": {
+          "mode": "self_action",
+          "location": "storage"
+        }
+      }
+    ],
+    "beliefs": [],
+    "observedFacts": [
+      {
+        "actorId": "Echo",
+        "actionType": "eat",
+        "resourceId": "Food",
+        "amount": 1,
+        "resourceWasLastUnit": true,
+        "location": "storage",
+        "ownHealth": 18,
+        "ownSatiety": 7,
+        "reason": "survival_need"
+      }
+    ],
+    "missingFacts": [
+      "actors.Luna.satiety"
+    ]
+  },
+  "sharedFactKeys": [
+    "actionType",
+    "actorId",
+    "amount",
+    "location",
+    "resourceId",
+    "resourceWasLastUnit"
+  ],
+  "divergentFactKeys": [
+    "ownHealth",
+    "ownSatiety",
+    "reason"
+  ]
+}

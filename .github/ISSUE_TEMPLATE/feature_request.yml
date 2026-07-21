@@ -1,0 +1,29 @@
+name: Scoped feature proposal
+description: Propose an improvement that supports the active experiment.
+title: "proposal: "
+labels: [proposal]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Experiment or usability problem
+      description: Which E1 assumption or user task is affected?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+    validations:
+      required: true
+  - type: checkboxes
+    id: invariants
+    attributes:
+      label: Boundary check
+      options:
+        - label: The proposal does not execute a real system shell.
+          required: true
+        - label: The proposal does not let observers modify world facts.
+          required: true
+        - label: The proposal preserves FACT, VIEW, and OBSERVER separation.
+          required: true

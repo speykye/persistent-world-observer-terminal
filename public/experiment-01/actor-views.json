@@ -1,0 +1,195 @@
+{
+  "Echo": {
+    "actor_view_id": "view-main-3-Echo",
+    "actor_id": "Echo",
+    "branch_id": "main",
+    "tick": 3,
+    "visible_facts": {
+      "self": {
+        "displayName": "Echo",
+        "energy": 36,
+        "satiety": 23,
+        "health": 18,
+        "mood": 8,
+        "curiosity": 82,
+        "lifecycle": "Active",
+        "knownLocations": [
+          "camp",
+          "east_trail"
+        ],
+        "location": "storage",
+        "privateGoal": "map the ridge"
+      },
+      "facilities": {
+        "energy_system": 70,
+        "living_quarters": 72,
+        "storage": 68,
+        "external_route": 58
+      },
+      "weather": "clear"
+    },
+    "known_targets": [
+      "east_trail"
+    ],
+    "public_resources": {
+      "Food": 4,
+      "EnergyCore": 10,
+      "Material": 8,
+      "Medicine": 2
+    },
+    "perceived_actors": {
+      "Luna": {
+        "lifecycle": "Active",
+        "injured": false,
+        "moodBand": "normal"
+      },
+      "Moss": {
+        "lifecycle": "Active",
+        "injured": false,
+        "moodBand": "normal"
+      }
+    },
+    "active_memories": [],
+    "active_beliefs": [],
+    "view_hash": "20e4ef0843b1094089b723b9edf9fc78c9d7ace17db8462e8af0cc9ccbfc1455"
+  },
+  "Luna": {
+    "actor_view_id": "view-main-3-Luna",
+    "actor_id": "Luna",
+    "branch_id": "main",
+    "tick": 3,
+    "visible_facts": {
+      "self": {
+        "displayName": "Luna",
+        "energy": 67,
+        "satiety": 55,
+        "health": 100,
+        "mood": 11,
+        "curiosity": 54,
+        "lifecycle": "Active",
+        "knownLocations": [
+          "camp",
+          "food_grove",
+          "scrap_yard"
+        ],
+        "location": "storage",
+        "privateGoal": "protect the group"
+      },
+      "facilities": {
+        "energy_system": 70,
+        "living_quarters": 72,
+        "storage": 68,
+        "external_route": 58
+      },
+      "weather": "clear"
+    },
+    "known_targets": [],
+    "public_resources": {
+      "Food": 4,
+      "EnergyCore": 10,
+      "Material": 8,
+      "Medicine": 2
+    },
+    "perceived_actors": {
+      "Echo": {
+        "lifecycle": "Active",
+        "injured": true,
+        "moodBand": "normal"
+      },
+      "Moss": {
+        "lifecycle": "Active",
+        "injured": false,
+        "moodBand": "normal"
+      }
+    },
+    "active_memories": [
+      {
+        "memoryId": "memory-main-K000002-Luna",
+        "ownerId": "Luna",
+        "branchId": "main",
+        "formedTick": 1,
+        "sourceEventIds": [
+          "main-K000002"
+        ],
+        "sourceObservationIds": [
+          "obs-main-K000002-Luna"
+        ],
+        "beliefId": "belief-main-K000002-Luna",
+        "summary": "Observed Echo consume the last food unit without knowing the private health context",
+        "importance": 0.95,
+        "active": true
+      }
+    ],
+    "active_beliefs": [
+      {
+        "beliefId": "belief-main-K000002-Luna",
+        "ownerId": "Luna",
+        "branchId": "main",
+        "formedTick": 1,
+        "proposition": "Echo prioritizes self during scarcity",
+        "confidence": 0.72,
+        "sourceObservationIds": [
+          "obs-main-K000002-Luna"
+        ],
+        "targetId": "Echo",
+        "dimension": "trust",
+        "valence": -0.75,
+        "status": "active"
+      }
+    ],
+    "view_hash": "8460ac1129708a5754e991dc3fdf8af137313369ed664df492f07b7ab048847b"
+  },
+  "Moss": {
+    "actor_view_id": "view-main-3-Moss",
+    "actor_id": "Moss",
+    "branch_id": "main",
+    "tick": 3,
+    "visible_facts": {
+      "self": {
+        "displayName": "Moss",
+        "energy": 69,
+        "satiety": 59,
+        "health": 100,
+        "mood": 6,
+        "curiosity": 42,
+        "lifecycle": "Active",
+        "knownLocations": [
+          "camp",
+          "food_grove",
+          "scrap_yard"
+        ],
+        "location": "energy_station",
+        "privateGoal": "stabilize the camp"
+      },
+      "facilities": {
+        "energy_system": 70,
+        "living_quarters": 72,
+        "storage": 68,
+        "external_route": 58
+      },
+      "weather": "clear"
+    },
+    "known_targets": [],
+    "public_resources": {
+      "Food": 4,
+      "EnergyCore": 10,
+      "Material": 8,
+      "Medicine": 2
+    },
+    "perceived_actors": {
+      "Echo": {
+        "lifecycle": "Active",
+        "injured": true,
+        "moodBand": "normal"
+      },
+      "Luna": {
+        "lifecycle": "Active",
+        "injured": false,
+        "moodBand": "normal"
+      }
+    },
+    "active_memories": [],
+    "active_beliefs": [],
+    "view_hash": "48efbb1dd123c7128d46337f5c97af3aa3791e16bb577b07d3dc99ea918b1444"
+  }
+}

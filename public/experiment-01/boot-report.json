@@ -1,0 +1,18 @@
+{
+  "firmwareVersion": "pw-kernel-0.5-experiment",
+  "worldId": "PW-EXPERIMENT-01",
+  "branchId": "main",
+  "ruleVersion": "rules-0.5-exp01",
+  "currentTick": 3,
+  "eventCount": 12,
+  "snapshotCount": 4,
+  "snapshotHash": "193a904a3cd46bec888cc700f2fab68dd74b779a98b7c08ca45e8362ff7628fe",
+  "rebuiltHash": "193a904a3cd46bec888cc700f2fab68dd74b779a98b7c08ca45e8362ff7628fe",
+  "replayStatus": "MATCHED",
+  "identityRegistryStatus": "OK",
+  "identityCount": 3,
+  "archiveWriteProtection": "ENABLED",
+  "archivedIdentityCount": 0,
+  "runtimeStatus": "READY",
+  "integrity": "VERIFIED"
+}

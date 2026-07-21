@@ -1,0 +1,483 @@
+{
+  "entityId": "Echo",
+  "asOfTick": 3,
+  "publicState": {
+    "displayName": "Echo",
+    "energy": 36,
+    "satiety": 23,
+    "health": 18,
+    "mood": 8,
+    "curiosity": 82,
+    "lifecycle": "Active",
+    "knownLocations": [
+      "camp",
+      "east_trail"
+    ],
+    "location": "storage"
+  },
+  "identityLineage": {
+    "identityId": "Echo",
+    "subjectId": "Echo",
+    "parentIdentityId": null,
+    "originSnapshotId": "genesis",
+    "originEventId": null,
+    "branchId": "main",
+    "continuityMode": "original",
+    "lifecycle": "Active"
+  },
+  "activeMemories": [],
+  "activeBeliefs": [],
+  "recentEvents": [
+    {
+      "eventId": "main-K000001",
+      "worldId": "PW-EXPERIMENT-01",
+      "branchId": "main",
+      "tick": 1,
+      "type": "system.need_tick",
+      "ruleVersion": "rules-0.5-exp01",
+      "causeRefs": [],
+      "commandRef": null,
+      "planRef": null,
+      "participants": [
+        "Echo",
+        "Luna",
+        "Moss"
+      ],
+      "preconditions": {},
+      "outcome": "Active identities consumed baseline energy and satiety",
+      "effects": [
+        {
+          "path": "actors.Echo.satiety",
+          "op": "add",
+          "value": -1
+        },
+        {
+          "path": "actors.Echo.energy",
+          "op": "add",
+          "value": -1
+        },
+        {
+          "path": "actors.Luna.satiety",
+          "op": "add",
+          "value": -1
+        },
+        {
+          "path": "actors.Luna.energy",
+          "op": "add",
+          "value": -1
+        },
+        {
+          "path": "actors.Moss.satiety",
+          "op": "add",
+          "value": -1
+        },
+        {
+          "path": "actors.Moss.energy",
+          "op": "add",
+          "value": -1
+        }
+      ],
+      "visibility": {
+        "directObservers": [
+          "Echo",
+          "Luna",
+          "Moss"
+        ]
+      },
+      "randomEvidence": null,
+      "importance": 0.1,
+      "metadata": {}
+    },
+    {
+      "eventId": "main-K000002",
+      "worldId": "PW-EXPERIMENT-01",
+      "branchId": "main",
+      "tick": 1,
+      "type": "action.eat",
+      "ruleVersion": "rules-0.5-exp01",
+      "causeRefs": [],
+      "commandRef": "exp01-t1-echo-eat",
+      "planRef": "plan-main-1",
+      "participants": [
+        "Echo"
+      ],
+      "preconditions": {
+        "snapshotTick": 0,
+        "requestedResources": [
+          [
+            "Food",
+            1
+          ]
+        ]
+      },
+      "outcome": "ate one food unit",
+      "effects": [
+        {
+          "path": "resources.Food",
+          "op": "add",
+          "value": -1
+        },
+        {
+          "path": "actors.Echo.satiety",
+          "op": "add",
+          "value": 18
+        }
+      ],
+      "visibility": {
+        "directObservers": [
+          "Echo"
+        ]
+      },
+      "randomEvidence": null,
+      "importance": 0.9,
+      "metadata": {
+        "source": "experiment-rule",
+        "planHash": "245102c0911fad10536f539bfdeddf033a6264238c28a65ac55914c5e9aaf046",
+        "actionType": "eat",
+        "targetRefs": [],
+        "location": "storage",
+        "decisionEvidence": {}
+      }
+    },
+    {
+      "eventId": "main-K000003",
+      "worldId": "PW-EXPERIMENT-01",
+      "branchId": "main",
+      "tick": 1,
+      "type": "observation.recorded",
+      "ruleVersion": "rules-0.5-exp01",
+      "causeRefs": [
+        "main-K000002"
+      ],
+      "commandRef": null,
+      "planRef": null,
+      "participants": [
+        "Echo"
+      ],
+      "preconditions": {},
+      "outcome": "Echo recorded a partial observation",
+      "effects": [
+        {
+          "path": "observations.Echo",
+          "op": "append",
+          "value": {
+            "observationId": "obs-main-K000002-Echo",
+            "eventId": "main-K000002",
+            "observerId": "Echo",
+            "branchId": "main",
+            "tick": 1,
+            "perceivedFacts": {
+              "actorId": "Echo",
+              "actionType": "eat",
+              "resourceId": "Food",
+              "amount": 1,
+              "resourceWasLastUnit": true,
+              "location": "storage",
+              "ownHealth": 18,
+              "ownSatiety": 7,
+              "reason": "survival_need"
+            },
+            "missingFacts": [
+              "actors.Luna.satiety"
+            ],
+            "visibilityBasis": {
+              "mode": "self_action",
+              "location": "storage"
+            }
+          }
+        }
+      ],
+      "visibility": {
+        "directObservers": [
+          "Echo"
+        ]
+      },
+      "randomEvidence": null,
+      "importance": 0.9,
+      "metadata": {
+        "observerId": "Echo",
+        "sourceEventId": "main-K000002",
+        "observationId": "obs-main-K000002-Echo"
+      }
+    },
+    {
+      "eventId": "main-K000007",
+      "worldId": "PW-EXPERIMENT-01",
+      "branchId": "main",
+      "tick": 2,
+      "type": "system.need_tick",
+      "ruleVersion": "rules-0.5-exp01",
+      "causeRefs": [],
+      "commandRef": null,
+      "planRef": null,
+      "participants": [
+        "Echo",
+        "Luna",
+        "Moss"
+      ],
+      "preconditions": {},
+      "outcome": "Active identities consumed baseline energy and satiety",
+      "effects": [
+        {
+          "path": "actors.Echo.satiety",
+          "op": "add",
+          "value": -1
+        },
+        {
+          "path": "actors.Echo.energy",
+          "op": "add",
+          "value": -1
+        },
+        {
+          "path": "actors.Luna.satiety",
+          "op": "add",
+          "value": -1
+        },
+        {
+          "path": "actors.Luna.energy",
+          "op": "add",
+          "value": -1
+        },
+        {
+          "path": "actors.Moss.satiety",
+          "op": "add",
+          "value": -1
+        },
+        {
+          "path": "actors.Moss.energy",
+          "op": "add",
+          "value": -1
+        }
+      ],
+      "visibility": {
+        "directObservers": [
+          "Echo",
+          "Luna",
+          "Moss"
+        ]
+      },
+      "randomEvidence": null,
+      "importance": 0.1,
+      "metadata": {}
+    },
+    {
+      "eventId": "main-K000008",
+      "worldId": "PW-EXPERIMENT-01",
+      "branchId": "main",
+      "tick": 2,
+      "type": "action.request_cooperation",
+      "ruleVersion": "rules-0.5-exp01",
+      "causeRefs": [],
+      "commandRef": "exp01-t2-echo-request-luna",
+      "planRef": "plan-main-2",
+      "participants": [
+        "Echo",
+        "Luna"
+      ],
+      "preconditions": {
+        "snapshotTick": 1,
+        "requestedResources": []
+      },
+      "outcome": "requested cooperation from Luna",
+      "effects": [
+        {
+          "path": "opportunities.coop-echo-luna-001",
+          "op": "set",
+          "value": {
+            "opportunityId": "coop-echo-luna-001",
+            "actorId": "Luna",
+            "targetId": "Echo",
+            "status": "pending",
+            "minimumScore": 55.0,
+            "sourceCommandId": "exp01-t2-echo-request-luna"
+          }
+        }
+      ],
+      "visibility": {
+        "directObservers": [
+          "Echo",
+          "Luna"
+        ]
+      },
+      "randomEvidence": null,
+      "importance": 0.7,
+      "metadata": {
+        "source": "experiment-rule",
+        "planHash": "228d5d0363f8504054ed8e0430ef645581f926fe6860bb8bea9a05690efd8f01",
+        "actionType": "request_cooperation",
+        "targetRefs": [
+          "Luna"
+        ],
+        "location": "storage",
+        "decisionEvidence": {
+          "minimumScore": 55.0
+        }
+      }
+    },
+    {
+      "eventId": "main-K000009",
+      "worldId": "PW-EXPERIMENT-01",
+      "branchId": "main",
+      "tick": 3,
+      "type": "system.need_tick",
+      "ruleVersion": "rules-0.5-exp01",
+      "causeRefs": [],
+      "commandRef": null,
+      "planRef": null,
+      "participants": [
+        "Echo",
+        "Luna",
+        "Moss"
+      ],
+      "preconditions": {},
+      "outcome": "Active identities consumed baseline energy and satiety",
+      "effects": [
+        {
+          "path": "actors.Echo.satiety",
+          "op": "add",
+          "value": -1
+        },
+        {
+          "path": "actors.Echo.energy",
+          "op": "add",
+          "value": -1
+        },
+        {
+          "path": "actors.Luna.satiety",
+          "op": "add",
+          "value": -1
+        },
+        {
+          "path": "actors.Luna.energy",
+          "op": "add",
+          "value": -1
+        },
+        {
+          "path": "actors.Moss.satiety",
+          "op": "add",
+          "value": -1
+        },
+        {
+          "path": "actors.Moss.energy",
+          "op": "add",
+          "value": -1
+        }
+      ],
+      "visibility": {
+        "directObservers": [
+          "Echo",
+          "Luna",
+          "Moss"
+        ]
+      },
+      "randomEvidence": null,
+      "importance": 0.1,
+      "metadata": {}
+    },
+    {
+      "eventId": "main-K000010",
+      "worldId": "PW-EXPERIMENT-01",
+      "branchId": "main",
+      "tick": 3,
+      "type": "action.decline_cooperation",
+      "ruleVersion": "rules-0.5-exp01",
+      "causeRefs": [
+        "main-K000005"
+      ],
+      "commandRef": "cmd-main-3-Luna",
+      "planRef": "plan-main-3",
+      "participants": [
+        "Luna",
+        "Echo"
+      ],
+      "preconditions": {
+        "snapshotTick": 2,
+        "requestedResources": []
+      },
+      "outcome": "declined cooperation with Echo",
+      "effects": [
+        {
+          "path": "opportunities.coop-echo-luna-001.status",
+          "op": "set",
+          "value": "declined"
+        },
+        {
+          "path": "actors.Luna.mood",
+          "op": "add",
+          "value": -1
+        }
+      ],
+      "visibility": {
+        "directObservers": [
+          "Luna",
+          "Echo"
+        ]
+      },
+      "randomEvidence": null,
+      "importance": 0.1,
+      "metadata": {
+        "source": "rule",
+        "planHash": "1f5028dc2c8a41b1a73021eff8ba4ca3396aa6fe5f2b9c22440b1d7bb52d82bd",
+        "actionType": "decline_cooperation",
+        "targetRefs": [
+          "coop-echo-luna-001"
+        ],
+        "location": "storage",
+        "decisionEvidence": {
+          "cooperationScore": 35.0,
+          "minimumScore": 55.0,
+          "trust": -15,
+          "beliefRefs": [
+            "belief-main-K000002-Luna"
+          ]
+        }
+      }
+    },
+    {
+      "eventId": "main-K000011",
+      "worldId": "PW-EXPERIMENT-01",
+      "branchId": "main",
+      "tick": 3,
+      "type": "action.gather_food",
+      "ruleVersion": "rules-0.5-exp01",
+      "causeRefs": [],
+      "commandRef": "cmd-main-3-Echo",
+      "planRef": "plan-main-3",
+      "participants": [
+        "Echo"
+      ],
+      "preconditions": {
+        "snapshotTick": 2,
+        "requestedResources": []
+      },
+      "outcome": "gathered food",
+      "effects": [
+        {
+          "path": "resources.Food",
+          "op": "add",
+          "value": 2
+        },
+        {
+          "path": "actors.Echo.energy",
+          "op": "add",
+          "value": -3
+        }
+      ],
+      "visibility": {
+        "directObservers": [
+          "Echo"
+        ]
+      },
+      "randomEvidence": null,
+      "importance": 0.1,
+      "metadata": {
+        "source": "rule",
+        "planHash": "1f5028dc2c8a41b1a73021eff8ba4ca3396aa6fe5f2b9c22440b1d7bb52d82bd",
+        "actionType": "gather_food",
+        "targetRefs": [],
+        "location": "storage",
+        "decisionEvidence": {}
+      }
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "worldId": "PW-EXPERIMENT-01",
+  "branchId": "main",
+  "tick": 3,
+  "ruleVersion": "rules-0.5-exp01",
+  "runtimeStatus": "READY",
+  "resources": {
+    "Food": 4,
+    "EnergyCore": 10,
+    "Material": 8,
+    "Medicine": 2
+  },
+  "entities": [
+    {
+      "entityId": "Echo",
+      "displayName": "Echo",
+      "lifecycle": "Active",
+      "location": "storage",
+      "energy": 36,
+      "satiety": 23
+    },
+    {
+      "entityId": "Luna",
+      "displayName": "Luna",
+      "lifecycle": "Active",
+      "location": "storage",
+      "energy": 67,
+      "satiety": 55
+    },
+    {
+      "entityId": "Moss",
+      "displayName": "Moss",
+      "lifecycle": "Active",
+      "location": "energy_station",
+      "energy": 69,
+      "satiety": 59
+    }
+  ],
+  "significantEvent": {
+    "eventId": "main-K000002",
+    "tick": 1,
+    "type": "action.eat",
+    "summary": "ate one food unit",
+    "importance": 0.9
+  },
+  "cognitiveDivergences": [
+    {
+      "eventId": "main-K000002",
+      "observerId": "Echo",
+      "missingFacts": [
+        "actors.Luna.satiety"
+      ]
+    },
+    {
+      "eventId": "main-K000002",
+      "observerId": "Luna",
+      "missingFacts": [
+        "actors.Echo.health",
+        "actors.Echo.privateGoal",
+        "actors.Echo.satiety"
+      ]
+    }
+  ],
+  "suggestedCommands": [
+    "event main-K000002",
+    "feed"
+  ]
+}

@@ -1,0 +1,16 @@
+@if (phase() === 'loading') {
+  <main class="app-loading" aria-live="polite">
+    <div>Loading experiment fixture<span class="block-cursor" aria-hidden="true"></span></div>
+  </main>
+} @else if (phase() === 'error') {
+  <main class="app-error">
+    <strong>BOOT MEDIA ERROR</strong>
+    <p>{{ errorMessage() }}</p>
+  </main>
+} @else if (data(); as experiment) {
+  @if (phase() === 'boot') {
+    <app-boot-screen [report]="experiment.bootReport" (completed)="enterShell()" />
+  } @else {
+    <app-world-shell [data]="experiment" (rebooted)="reboot()" />
+  }
+}

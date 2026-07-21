@@ -1,0 +1,29 @@
+{
+  "experimentId": "PW-EXPERIMENT-01",
+  "ruleVersion": "rules-0.5-exp01",
+  "branchId": "main",
+  "seed": 43117,
+  "aiEnabled": false,
+  "keyEventId": "main-K000002",
+  "cooperationRequestEventId": "main-K000008",
+  "cooperationDecisionEventId": "main-K000010",
+  "finalTick": 3,
+  "finalStateHash": "193a904a3cd46bec888cc700f2fab68dd74b779a98b7c08ca45e8362ff7628fe",
+  "eventHash": "1d87b9dcc54d3fc6289ee99176bd71f7ceed1970d793e1c71acd5c490445d31d",
+  "eventCount": 12,
+  "replayMatched": true,
+  "files": {
+    "initial-snapshot.json": "407da4c9bfb366583ac151834db1d91010a59d654a5e5a466fab71a4e7acf588",
+    "rule-version.json": "f3840ab311d0811b497d3c468b0b0d8569156d04c1d04b84043eca7947b1436a",
+    "event-stream.json": "1d87b9dcc54d3fc6289ee99176bd71f7ceed1970d793e1c71acd5c490445d31d",
+    "boot-report.json": "16d641dee064e9cb0482c410f23574a7a58d781427850a1d319d6437df403046",
+    "brief.json": "f6eb163e0ed7947984229fb0750665d2022306ed515573e87532a43fb7d4c21e",
+    "feed.json": "2a7886eb8563bbb897e79b7bfb0f8a027ed11500967b3827ab35fae51c9d2872",
+    "event-key.json": "477e5d50880498d0a1032cc2119840912eb9b77a6a72c1de7c3643920fff652a",
+    "comparison-luna-echo.json": "8d9d6c133908f68677c6534486ed3c084fea629132c157ed388e4e0ebba53cd7",
+    "entity-luna.json": "4a6f9faddef9ccd95927c51e7aa3bcc8a1e1c4fe63e0e817f6671c41e393f81a",
+    "entity-echo.json": "441049180fd999fef0e66eee088477b9425a7eb6a8b0d87ba11ebb1d211649df",
+    "actor-views.json": "db05b600a65b281202f9e06250721fbb582616272732e7b5779dca869f65d71a",
+    "final-snapshot.json": "a4f987ed765170b23ec3e28ea4dbb26156b06e25748e237df402daba48e58e4f"
+  }
+}

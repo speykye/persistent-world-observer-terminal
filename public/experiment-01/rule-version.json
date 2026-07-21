@@ -1,0 +1,6 @@
+{
+  "ruleVersion": "rules-0.5-exp01",
+  "experimentId": "PW-EXPERIMENT-01",
+  "aiEnabled": false,
+  "cognitionRule": "last-food-partial-observation-v1"
+}

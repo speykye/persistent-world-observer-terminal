@@ -1,0 +1,152 @@
+<main class="shell-screen" (click)="focusInput()">
+  <header class="shell-statusbar">
+    <span>PW/OS OBSERVER TERMINAL</span>
+    <span>{{ data().bootReport.worldId }} / {{ data().bootReport.branchId }}</span>
+    <span>TICK {{ data().bootReport.currentTick }}</span>
+    <span class="status-indicator" [class.disconnected]="sessionStatus() === 'disconnected'">
+      {{ sessionStatus() === 'connected' ? 'READ ONLY' : 'OFFLINE' }}
+    </span>
+  </header>
+
+  <section #scrollRegion class="shell-scroll-region" aria-live="polite" aria-label="World shell output">
+    @for (message of messages(); track message.id) {
+      <article class="terminal-message" [class]="'message-' + message.kind">
+        @if (message.kind === 'command') {
+          <div class="command-echo">
+            <span class="prompt-user">observer</span><span>&#64;</span><span class="prompt-host">pw-experiment-01</span><span>:</span><span class="prompt-path">main</span><span>$</span>
+            <span>{{ message.command }}</span>
+          </div>
+        } @else {
+          @if (message.title) {
+            <h2>{{ message.title }}</h2>
+          }
+          @if (message.description) {
+            <p class="message-description">{{ message.description }}</p>
+          }
+
+          @if (message.lines?.length) {
+            <dl class="terminal-lines">
+              @for (line of message.lines; track $index) {
+                <div class="terminal-line" [class]="'tone-' + (line.tone ?? 'normal')">
+                  @if (line.layer) {
+                    <span class="layer-badge" [class]="'layer-' + line.layer.toLowerCase()">[{{ line.layer }}]</span>
+                  }
+                  @if (line.label) {
+                    <dt>{{ line.label }}</dt>
+                  }
+                  <dd>{{ line.value }}</dd>
+                </div>
+              }
+            </dl>
+          }
+
+          @if (message.rows?.length) {
+            <div class="terminal-rows">
+              @for (row of message.rows; track row.id ?? $index) {
+                <div class="terminal-row">
+                  <div class="row-prefix">
+                    @if (row.layer) {
+                      <span class="layer-badge" [class]="'layer-' + row.layer.toLowerCase()">[{{ row.layer }}]</span>
+                    }
+                    @if (row.tick !== undefined) {
+                      <span class="tick-label">T{{ row.tick }}</span>
+                    }
+                  </div>
+                  <div class="row-content">
+                    <strong>{{ row.primary }}</strong>
+                    @if (row.secondary) { <span>{{ row.secondary }}</span> }
+                    @if (row.meta) { <small>{{ row.meta }}</small> }
+                  </div>
+                  @if (row.importance !== undefined) {
+                    <span class="importance-label">{{ formatImportance(row.importance) }}</span>
+                  }
+                </div>
+              }
+            </div>
+          }
+
+          @if (message.sections?.length) {
+            <div class="terminal-sections">
+              @for (section of message.sections; track section.title) {
+                <section class="terminal-section">
+                  <h3>{{ section.title }}</h3>
+                  @if (section.lines?.length) {
+                    <dl class="terminal-lines">
+                      @for (line of section.lines; track $index) {
+                        <div class="terminal-line" [class]="'tone-' + (line.tone ?? 'normal')">
+                          @if (line.layer) {
+                            <span class="layer-badge" [class]="'layer-' + line.layer.toLowerCase()">[{{ line.layer }}]</span>
+                          }
+                          @if (line.label) { <dt>{{ line.label }}</dt> }
+                          <dd>{{ line.value }}</dd>
+                        </div>
+                      }
+                    </dl>
+                  }
+                  @if (section.rows?.length) {
+                    <div class="terminal-rows">
+                      @for (row of section.rows; track row.id ?? $index) {
+                        <div class="terminal-row">
+                          <div class="row-prefix">
+                            @if (row.layer) {
+                              <span class="layer-badge" [class]="'layer-' + row.layer.toLowerCase()">[{{ row.layer }}]</span>
+                            }
+                            @if (row.tick !== undefined) { <span class="tick-label">T{{ row.tick }}</span> }
+                          </div>
+                          <div class="row-content">
+                            <strong>{{ row.primary }}</strong>
+                            @if (row.secondary) { <span>{{ row.secondary }}</span> }
+                            @if (row.meta) { <small>{{ row.meta }}</small> }
+                          </div>
+                          @if (row.importance !== undefined) {
+                            <span class="importance-label">{{ formatImportance(row.importance) }}</span>
+                          }
+                        </div>
+                      }
+                    </div>
+                  }
+                </section>
+              }
+            </div>
+          }
+
+          @if (message.suggestions?.length) {
+            <div class="command-suggestions">
+              <span>Suggested:</span>
+              @for (suggestion of message.suggestions; track suggestion) {
+                <button type="button" (click)="runSuggestion(suggestion); $event.stopPropagation()">{{ suggestion }}</button>
+              }
+            </div>
+          }
+        }
+      </article>
+    }
+
+    @if (sessionStatus() === 'connected') {
+      <div class="command-input-line">
+        <span class="prompt-user">observer</span><span>&#64;</span><span class="prompt-host">pw-experiment-01</span><span>:</span><span class="prompt-path">main</span><span>$</span>
+        <div class="input-stack">
+          @if (completionHint()) { <span class="completion-hint">{{ completionHint() }}</span> }
+          <input
+            #commandInput
+            type="text"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            aria-label="World shell command"
+            [value]="inputValue()"
+            (input)="updateInput($event)"
+            (keydown)="handleKeydown($event)"
+          />
+        </div>
+      </div>
+    }
+  </section>
+
+  <footer class="shell-helpbar">
+    <span>TAB complete</span>
+    <span>↑↓ history</span>
+    <span>CTRL+C interrupt</span>
+    <span>help commands</span>
+  </footer>
+</main>

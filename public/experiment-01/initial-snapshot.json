@@ -1,0 +1,168 @@
+{
+  "worldId": "PW-EXPERIMENT-01",
+  "branchId": "main",
+  "tick": 0,
+  "ruleVersion": "rules-0.5-exp01",
+  "payload": {
+    "resources": {
+      "Food": 1,
+      "EnergyCore": 10,
+      "Material": 8,
+      "Medicine": 2
+    },
+    "facilities": {
+      "energy_system": 70,
+      "living_quarters": 72,
+      "storage": 68,
+      "external_route": 58
+    },
+    "actors": {
+      "Echo": {
+        "displayName": "Echo",
+        "energy": 42,
+        "satiety": 8,
+        "health": 18,
+        "mood": 8,
+        "curiosity": 82,
+        "lifecycle": "Active",
+        "knownLocations": [
+          "camp",
+          "east_trail"
+        ],
+        "location": "storage",
+        "privateGoal": "map the ridge"
+      },
+      "Luna": {
+        "displayName": "Luna",
+        "energy": 70,
+        "satiety": 58,
+        "health": 100,
+        "mood": 12,
+        "curiosity": 54,
+        "lifecycle": "Active",
+        "knownLocations": [
+          "camp",
+          "food_grove",
+          "scrap_yard"
+        ],
+        "location": "storage",
+        "privateGoal": "protect the group"
+      },
+      "Moss": {
+        "displayName": "Moss",
+        "energy": 75,
+        "satiety": 62,
+        "health": 100,
+        "mood": 6,
+        "curiosity": 42,
+        "lifecycle": "Active",
+        "knownLocations": [
+          "camp",
+          "food_grove",
+          "scrap_yard"
+        ],
+        "location": "energy_station",
+        "privateGoal": "stabilize the camp"
+      }
+    },
+    "identities": {
+      "Echo": {
+        "identityId": "Echo",
+        "subjectId": "Echo",
+        "parentIdentityId": null,
+        "originSnapshotId": "genesis",
+        "originEventId": null,
+        "branchId": "main",
+        "continuityMode": "original",
+        "lifecycle": "Active"
+      },
+      "Luna": {
+        "identityId": "Luna",
+        "subjectId": "Luna",
+        "parentIdentityId": null,
+        "originSnapshotId": "genesis",
+        "originEventId": null,
+        "branchId": "main",
+        "continuityMode": "original",
+        "lifecycle": "Active"
+      },
+      "Moss": {
+        "identityId": "Moss",
+        "subjectId": "Moss",
+        "parentIdentityId": null,
+        "originSnapshotId": "genesis",
+        "originEventId": null,
+        "branchId": "main",
+        "continuityMode": "original",
+        "lifecycle": "Active"
+      }
+    },
+    "observations": {
+      "Echo": [],
+      "Luna": [],
+      "Moss": []
+    },
+    "beliefs": {
+      "Echo": [],
+      "Luna": [],
+      "Moss": []
+    },
+    "memories": {
+      "Echo": [],
+      "Luna": [],
+      "Moss": []
+    },
+    "relations": {
+      "Echo": {
+        "Luna": {
+          "trust": 10
+        },
+        "Moss": {
+          "trust": 10
+        }
+      },
+      "Luna": {
+        "Echo": {
+          "trust": 10
+        },
+        "Moss": {
+          "trust": 10
+        }
+      },
+      "Moss": {
+        "Echo": {
+          "trust": 10
+        },
+        "Luna": {
+          "trust": 10
+        }
+      }
+    },
+    "opportunities": {},
+    "environment": {
+      "weather": "clear"
+    },
+    "targets": {
+      "east_trail": {
+        "location": "east_trail",
+        "status": "open",
+        "hiddenPayload": "fungi_basin"
+      },
+      "hidden_vault": {
+        "location": "sealed_sector",
+        "status": "open",
+        "hiddenPayload": "medical_cache"
+      }
+    },
+    "experiment": {
+      "experimentId": "PW-EXPERIMENT-01",
+      "hypothesis": "Partial observation of a scarce-resource event can form a belief that changes later cooperation.",
+      "seed": 43117,
+      "keyActors": [
+        "Echo",
+        "Luna",
+        "Moss"
+      ]
+    }
+  }
+}
